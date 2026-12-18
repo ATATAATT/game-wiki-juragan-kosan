@@ -1934,7 +1934,7 @@ const morePages: ContentPage[] = [
         id: 'analytics-and-hosting',
         heading: 'Analytics, Hosting, and Contact Messages',
         paragraphs: [
-          'Juragan Kosan Wiki uses Google Analytics 4 to understand which guides help players most. No third-party display ad networks are currently active on this site. You may block or limit analytics cookies at any time through your browser settings or privacy extensions. Messages sent to [contact@juragan-kosan.wiki](mailto:contact@juragan-kosan.wiki) are never sold or shared with third-party marketers.',
+          'Juragan Kosan Wiki uses Google Analytics 4 to understand which guides help players most, and loads third-party display and native advertising slots lazily on eligible guide pages to support hosting costs (policy pages remain ad-free). You may block or limit analytics and advertising cookies at any time through your browser settings or privacy extensions. Messages sent to [contact@juragan-kosan.wiki](mailto:contact@juragan-kosan.wiki) are never sold or shared with third-party marketers.',
         ],
       },
     ],
@@ -1957,7 +1957,7 @@ const morePages: ContentPage[] = [
     lede: 'Juragan Kosan Wiki keeps browser storage minimal: we use Google Analytics 4 measurement cookies and local browser preferences only.',
     quickAnswers: [
       'Analytics cookies: Google Analytics 4 (G-BW262Q03DK) measures aggregate visits and page performance.',
-      'Advertising cookies: None are active on this site.',
+      'Advertising cookies: Third-party display and native advertising partners may set cookies or read device signals when ad slots load on eligible guide pages.',
       'YouTube embeds: Video facades load a static local image until you click play, preventing premature third-party requests.',
       'Browser controls: Clear or block cookies anytime in your browser privacy settings.',
     ],
