@@ -193,7 +193,7 @@ export const homeContent: HomeContent = {
   heroLede: 'Turn a rundown Indonesian house into a thriving two-story boarding house. Browse practical Juragan Kosan Roblox guides for Room 101 setup, rent scaling, tenant drama, all four shared facilities, live codes status, and exact Robux Game Pass math.',
   secondaryCtaHref: '/guides/juragan-kosan-beginner-guide/',
   secondaryCtaLabel: 'Start Beginner Guide',
-  heroImageAlt: 'Juragan Kosan landlord in batik shirt handing room 101 keys to a new tenant with suitcase',
+  heroImageAlt: 'Juragan Kosan landlord offering keys outside a two-story teal-railing boarding house at dusk to two tenants',
   heroSealLabel: 'JURAGAN KOSAN',
   atlasKicker: 'EXPLORE JURAGAN KOSAN',
   atlasHeading: 'Juragan Kosan Wiki Topics & Strategy Hubs',

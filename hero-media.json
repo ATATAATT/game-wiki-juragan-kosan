@@ -4,12 +4,12 @@
   "mode": "image",
   "sources": [
     {
-      "id": "roblox-thumb-1",
+      "id": "roblox-thumb-2",
       "type": "official_game_screenshot",
-      "url": "https://tr.rbxcdn.com/180DAY-d98b1d655ec213267409c73fc914c2fd/768/432/Image/Png/noFilter",
+      "url": "https://tr.rbxcdn.com/180DAY-51c29e781ac9db889c1aa70847f147c9/768/432/Image/Png/noFilter",
       "pageUrl": "https://www.roblox.com/games/100047252348429/Juragan-Kosan",
-      "file": "docs/research/juragan-kosan/raw-media/roblox-thumb-1.png",
-      "sha256": "a2c30fe41e03143c1bb8cacc1d741f148dbc4e85eceeaf56ff9b2cc96ab9b523",
+      "file": "docs/research/juragan-kosan/raw-media/roblox-thumb-2.png",
+      "sha256": "129905b5bb2fddffc5d406f3f6545f37ee2effa216c67ca1c1c81779794ecae9",
       "verifiedBy": "browseros-neo",
       "verifiedAt": "2026-12-18T15:35:00Z",
       "rightsBasis": "Official Roblox experience thumbnail published by Nacong Studios for editorial game wiki coverage."
@@ -18,7 +18,7 @@
   "assets": [
     {
       "role": "heroDesktop",
-      "sourceId": "roblox-thumb-1",
+      "sourceId": "roblox-thumb-2",
       "file": "/media/hero-desktop.webp",
       "recipe": {
         "width": 1200,
@@ -27,11 +27,11 @@
         "position": "center",
         "quality": 84
       },
-      "sha256": "4eb7a17b94697664e51cf72c894bbb33d5c9788d6ba92d7d3b36076b05f72055"
+      "sha256": "8c5fe1c902463e87f655340bb0f1ac0726fbe3de427245f751a8a108ca69741f"
     },
     {
       "role": "heroMobile",
-      "sourceId": "roblox-thumb-1",
+      "sourceId": "roblox-thumb-2",
       "file": "/media/hero-mobile.webp",
       "recipe": {
         "width": 800,
@@ -40,11 +40,11 @@
         "position": "center",
         "quality": 82
       },
-      "sha256": "d8a6eece7c46b13a812d2073cbf51f3010a361e1441e2b176eb8f58e8bfbadca"
+      "sha256": "4549bfdc952e1b64c64753b0eb970f207ba5a1d4464f1e6318ed1b37305ed826"
     },
     {
       "role": "ogImage",
-      "sourceId": "roblox-thumb-1",
+      "sourceId": "roblox-thumb-2",
       "file": "/media/og-image.webp",
       "recipe": {
         "width": 1200,
@@ -53,7 +53,7 @@
         "position": "center",
         "quality": 84
       },
-      "sha256": "b246775bc849ef592173a49263b668351abee89ba541a89436db924200ff1b9e"
+      "sha256": "757e9e94376a2f4039eef762b07c1197cbd0348cb97009232968999381761bb1"
     }
   ]
 }
