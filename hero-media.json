@@ -6,10 +6,10 @@
     {
       "id": "roblox-thumb-2",
       "type": "official_game_screenshot",
-      "url": "https://tr.rbxcdn.com/180DAY-51c29e781ac9db889c1aa70847f147c9/768/432/Image/Png/noFilter",
+      "url": "https://tr.rbxcdn.com/180DAY-51c29e781ac9db889c1aa70847f147c9/768/432/Image/Webp/noFilter",
       "pageUrl": "https://www.roblox.com/games/100047252348429/Juragan-Kosan",
-      "file": "docs/research/juragan-kosan/raw-media/roblox-thumb-2.png",
-      "sha256": "129905b5bb2fddffc5d406f3f6545f37ee2effa216c67ca1c1c81779794ecae9",
+      "file": "docs/research/juragan-kosan/raw-media/roblox-thumb-2.webp",
+      "sha256": "a84f9cadc1fd9c94940ad383b58ae6594cf208b7ce9e2bf6163fd42b9127623d",
       "verifiedBy": "browseros-neo",
       "verifiedAt": "2026-12-18T15:35:00Z",
       "rightsBasis": "Official Roblox experience thumbnail published by Nacong Studios for editorial game wiki coverage."
@@ -27,7 +27,7 @@
         "position": "center",
         "quality": 84
       },
-      "sha256": "8c5fe1c902463e87f655340bb0f1ac0726fbe3de427245f751a8a108ca69741f"
+      "sha256": "b183a3b7ffbcb7f52978e0a13bbce67143ebfdb71dee9fc9dfb1e067d15c4af1"
     },
     {
       "role": "heroMobile",
@@ -40,7 +40,7 @@
         "position": "center",
         "quality": 82
       },
-      "sha256": "4549bfdc952e1b64c64753b0eb970f207ba5a1d4464f1e6318ed1b37305ed826"
+      "sha256": "6c352119de80b97989d7ce3d101ec0d99897886e1e6377c0ca2275aebeb05f3f"
     },
     {
       "role": "ogImage",
@@ -53,7 +53,7 @@
         "position": "center",
         "quality": 84
       },
-      "sha256": "757e9e94376a2f4039eef762b07c1197cbd0348cb97009232968999381761bb1"
+      "sha256": "b2530fbe8a77967ded5658b7588ea5dee302bb8dfec8d83f26eaa5808516003b"
     }
   ]
 }
