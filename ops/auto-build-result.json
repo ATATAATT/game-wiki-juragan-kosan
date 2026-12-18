@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "status": "completed",
+  "gameName": "Juragan Kosan",
+  "domain": "juragan-kosan.wiki",
+  "websiteUrl": "https://juragan-kosan.wiki/",
+  "gitRepositoryUrl": "https://github.com/ATATAATT/game-wiki-juragan-kosan",
+  "finalCommit": "adba79b249f8b54ef7feb521dd976eb93a7d48bb",
+  "checks": {
+    "build": "passed",
+    "launchCheck": "passed",
+    "browserDesktop": "passed",
+    "browserMobile": "passed"
+  },
+  "dns": {
+    "status": "verified",
+    "method": "api",
+    "nameservers": [
+      "nicolas.ns.cloudflare.com",
+      "paislee.ns.cloudflare.com"
+    ]
+  },
+  "reportPath": "ops/domain-launch-juragan-kosan.wiki.md",
+  "blockedReasons": [],
+  "sourceFailures": [],
+  "blockers": [],
+  "requiresHumanAction": false,
+  "summary": "Purchased juragan-kosan.wiki via Spaceship API, built and verified 18-page English wiki-v3 site for Juragan Kosan (Roblox, Nacong Studios), deployed via Cloudflare Workers Static Assets + Workers Builds, verified live HTTPS and 301 redirect, and completed GSC/Bing/Yandex onboarding (GSC URL inspection daily quota reached; sitemap verified and submitted)."
+}
