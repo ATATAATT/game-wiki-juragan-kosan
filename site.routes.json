@@ -1,0 +1,30 @@
+{
+  "indexable": [
+    "/",
+    "/guides/",
+    "/gameplay/",
+    "/platforms/",
+    "/guides/juragan-kosan-beginner-guide/",
+    "/guides/juragan-kosan-rent-and-money-guide/",
+    "/guides/juragan-kosan-tenants-and-drama/",
+    "/guides/juragan-kosan-expansion-and-staff/",
+    "/gameplay/juragan-kosan-room-design-and-furniture/",
+    "/gameplay/juragan-kosan-facilities-guide/",
+    "/gameplay/juragan-kosan-game-passes/",
+    "/gameplay/juragan-kosan-codes/",
+    "/platforms/juragan-kosan-roblox-vs-mobile/",
+    "/platforms/juragan-kosan-multiplayer-and-servers/",
+    "/platforms/juragan-kosan-controls-and-devices/",
+    "/updates/juragan-kosan-updates-and-changelog/",
+    "/reviews/juragan-kosan-worth-playing/",
+    "/about/"
+  ],
+  "noindex": [
+    "/sources/",
+    "/disclaimer/",
+    "/privacy/",
+    "/cookies/",
+    "/terms/",
+    "/contact/"
+  ]
+}

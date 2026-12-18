@@ -1,0 +1,4 @@
+[production]
+last 2 versions
+not dead
+supports es6-module

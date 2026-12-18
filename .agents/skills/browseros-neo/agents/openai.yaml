@@ -1,0 +1,13 @@
+interface:
+  display_name: "BrowserOS Neo"
+  short_description: "使用本机已登录的 Neo 浏览器完成网页研究、后台操作和验收"
+  default_prompt: "使用 $browseros-neo 在已登录的真实浏览器中完成本次网页任务，并在操作后读回验证。"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "browseros-neo"
+      description: "连接本机 BrowserOS Neo；技能只提供流程，浏览器工具由 MCP 提供"
+      transport: "streamable_http"
+      url: "http://127.0.0.1:9010/mcp"
+policy:
+  allow_implicit_invocation: true

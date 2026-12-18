@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Juragan Kosan Wiki Logo">
+  <rect width="64" height="64" rx="14" fill="#1F7A7A"/>
+  <path d="M12 31L32 15L52 31V50H12V31Z" fill="#FAF6EE"/>
+  <path d="M9 32L32 13L55 32" fill="none" stroke="#D96B27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="34" width="12" height="16" rx="2" fill="#155757"/>
+  <circle cx="35" cy="42" r="1.8" fill="#F6C453"/>
+</svg>

@@ -1,0 +1,46 @@
+{
+  "templateMode": false,
+  "siteSlug": "juragan-kosan",
+  "siteUrl": "https://juragan-kosan.wiki",
+  "siteName": "Juragan Kosan Wiki",
+  "shortSiteName": "Juragan Kosan",
+  "gameName": "Juragan Kosan",
+  "platform": "roblox",
+  "platformGameId": "10778968252",
+  "storeUrl": "https://www.roblox.com/games/100047252348429/Juragan-Kosan",
+  "storeLabel": "Play on Roblox ↗",
+  "steamAppId": "",
+  "steamUrl": "",
+  "officialSiteUrl": "https://www.roblox.com/games/100047252348429/Juragan-Kosan",
+  "developerName": "Nacong Studios",
+  "developerUrl": "https://www.roblox.com/communities/402605831",
+  "gamePlatforms": ["PC", "Mobile", "Tablet", "Roblox"],
+  "genres": ["Simulation", "Tycoon", "Management"],
+  "sameAs": [
+    "https://www.roblox.com/games/100047252348429/Juragan-Kosan",
+    "https://www.roblox.com/communities/402605831"
+  ],
+  "gameVersion": "Dec 2026 Build",
+  "editorialAuthor": "Juragan Kosan Wiki Editorial",
+  "footerIntro": "Independent English strategy wiki for Juragan Kosan on Roblox by Nacong Studios, covering room design, tenant management, shared facilities, rent scaling, and Game Pass breakdowns.",
+  "verifiedDate": "December 18, 2026",
+  "modifiedIso": "2026-12-18T15:30:00Z",
+  "gaMeasurementId": "G-BW262Q03DK",
+  "contactEmail": "contact@juragan-kosan.wiki",
+  "mediaPath": "/media/",
+  "assets": {
+    "logoMark": "logo-mark.svg",
+    "heroDesktop": "hero-desktop.webp",
+    "heroMobile": "hero-mobile.webp",
+    "ogImage": "og-image.webp",
+    "appIcon": "app-icon.svg",
+    "favicon": "favicon.svg"
+  },
+  "theme": {
+    "mode": "light",
+    "brand": "#1F7A7A",
+    "brandStrong": "#155757",
+    "accent": "#D96B27"
+  },
+  "translatedLocales": []
+}

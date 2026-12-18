@@ -1,0 +1,39 @@
+{
+  "name": "game-wiki-starter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/verify-hero-media.mjs && node scripts/generate-route-artifacts.mjs && node scripts/build-project-assets.mjs",
+    "build": "next build && node scripts/inline-critical-css.mjs && node scripts/strip-static-runtime.mjs && node scripts/generate-route-artifacts.mjs --enrich && node scripts/verify-performance-output.mjs && node scripts/verify-content-density.mjs && node scripts/verify-seo-output.mjs && npm run test:ads && node scripts/write-deployment-version.mjs && node scripts/diversify-build-fingerprint.mjs && node scripts/strip-audit-attributes.mjs",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "audit:seo": "node scripts/audit-static-seo.mjs",
+    "diagnose:gates": "node scripts/diagnose-gates.mjs",
+    "template:check": "node scripts/check-template.mjs",
+    "launch:check": "node scripts/verify-hero-media.mjs --rendered && node scripts/check-launch-readiness.mjs && node scripts/verify-content-density.mjs",
+    "verify": "npm run test:content && npm run lint && npm run build && npm run audit:seo && node scripts/check-project-mode.mjs",
+    "test:content": "node --test scripts/verify-content-quality.test.mjs",
+    "test:ads": "node scripts/verify-ad-output.mjs",
+    "test:scaffold": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke-test-scaffold.ps1",
+    "postbuild": "node scripts/verify-hero-media.mjs --rendered"
+  },
+  "dependencies": {
+    "next": "15.5.28",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "beasties": "^0.4.1",
+    "sharp": "0.35.5",
+    "typescript": "^5.4.0"
+  },
+  "overrides": {
+    "nanoid": "3.3.18",
+    "postcss": "8.5.29",
+    "source-map-js": "1.2.2"
+  }
+}

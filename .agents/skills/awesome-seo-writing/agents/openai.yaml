@@ -1,0 +1,6 @@
+interface:
+  display_name: "Awesome SEO Writing（游戏 Wiki）"
+  short_description: "基于研究证据编写、改写和本地化游戏攻略页面"
+  default_prompt: "使用 $awesome-seo-writing 根据项目研究证据编写或本地化游戏攻略页面，并完成页面级 SEO 与事实一致性检查。"
+policy:
+  allow_implicit_invocation: true

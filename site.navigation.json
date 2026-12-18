@@ -1,0 +1,12 @@
+{
+  "primaryRoutes": [
+    "/guides/",
+    "/gameplay/",
+    "/platforms/",
+    "/updates/juragan-kosan-updates-and-changelog/",
+    "/reviews/juragan-kosan-worth-playing/"
+  ],
+  "minimumPrimaryItems": 4,
+  "maximumCategoryDropdownItems": 5,
+  "fallbackRoutes": ["/about/", "/privacy/"]
+}

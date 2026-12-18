@@ -1,0 +1,13 @@
+interface:
+  display_name: "Cloudflare Pages 域名上线"
+  short_description: "按 DNS 优先顺序完成 Pages、域名、分析和站长平台上线"
+  default_prompt: "使用 $cloudflare-pages-domain-launch 完成授权范围内的 Cloudflare Pages 域名上线，并持续到验证完成或明确的不可自动化阻塞。"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "browseros-neo"
+      description: "用于注册商、交互式授权、站长平台和真实浏览器验收"
+      transport: "streamable_http"
+      url: "http://127.0.0.1:9010/mcp"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,13 @@
+interface:
+  display_name: "游戏攻略站研究与内容生产"
+  short_description: "基于八关课程，用 Neo 采集需求与证据，生成可核验的游戏攻略及扩站计划"
+  default_prompt: "使用 $game-wiki-research 为我指定的游戏完成 Neo 调研、关键词页面矩阵、逐页证据核验和原创攻略内容，并按本项目规范实现与验证。"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "browseros-neo"
+      description: "使用已登录的 BrowserOS Neo 完成全部网站研究与交互"
+      transport: "streamable_http"
+      url: "http://127.0.0.1:9010/mcp"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "SEO 审核与修复"
+  short_description: "审核技术 SEO、页面意图、Schema、内链和性能风险"
+  default_prompt: "使用 $seo 审核当前游戏 Wiki 的所有正式路由，修复任务范围内的问题并给出带位置和优先级的结果。"
+policy:
+  allow_implicit_invocation: true
