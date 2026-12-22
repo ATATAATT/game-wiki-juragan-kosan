@@ -220,3 +220,100 @@ test('site audit follows two-level silo routes and every enabled locale, catches
   await unlink(path.join(root, 'out', 'ja', 'guides', 'demo-game-guide-topic', 'index.html'))
   assert.ok((await auditContentOutput(root)).failures.some(message => message.includes('/ja/guides/demo-game-guide-topic/') && /no exported HTML/.test(message)))
 })
+
+function homeHtml({
+  gameName = 'Peeping Office Worker',
+  title = `${gameName} Wiki: Walkthrough & Guides`,
+  description = `Complete ${gameName} Wiki with guides, walkthroughs, and quick references.`,
+  h1 = `${gameName} Wiki`,
+  heroDesc = `Welcome to the ${gameName} Wiki with walkthroughs and ${gameName} guide answers.`,
+  bodyChunks = [],
+  wikiBrandCount = 10,
+} = {}) {
+  const wikiBrand = `${gameName} Wiki`
+  const extraSections = Math.max(0, wikiBrandCount - 5)
+  const navAndFooter = [
+    `<header><b>${wikiBrand}</b></header>`,
+    `<main><div data-seo-root="home" data-core-keyword="${gameName} wiki">`,
+    `<h1>${h1}</h1>`,
+    `<p class="v3-hero-desc">${heroDesc}</p>`,
+    ...Array.from({ length: extraSections }, (_, idx) => `<section><h2>${wikiBrand} Hub ${idx + 1}</h2><p>Browse ${gameName} systems, builds, progression, and verified reference notes here.</p></section>`),
+    ...bodyChunks,
+    `</div></main>`,
+    `<footer><p>${wikiBrand}</p><p>Independent ${wikiBrand} for ${gameName} players.</p></footer>`,
+  ].join('\n')
+  return `<html lang="en"><head><title>${title}</title><meta name="description" content="${description}"></head><body>${navAndFooter}</body></html>`
+}
+
+test('homepage n-gram gate enforces <gameName> as N-gram #1 and <gameName> wiki as strict (N+1)-gram #1', () => {
+  const filler = Array.from({ length: 420 }, (_, i) => `mechanics${i} progression${i} routes${i}`).join(' ')
+  const passing = auditPage(
+    homeHtml({
+      gameName: 'Peeping Office Worker',
+      wikiBrandCount: 10,
+      bodyChunks: [`<p>${filler} Peeping Office Worker passwords appear once and Peeping Office Worker guide appears twice. Peeping Office Worker guide overview.</p>`],
+    }),
+    { route: '/', locale: 'en', indexable: true, templateMode: false, gameName: 'Peeping Office Worker' },
+  )
+  assert.deepEqual(passing.failures, [])
+  assert.equal(passing.homeNgrams.gamePhrase, 'peeping office worker')
+  assert.equal(passing.homeNgrams.wikiPhrase, 'peeping office worker wiki')
+  assert.ok(passing.homeNgrams.wikiCount > passing.homeNgrams.topWikiCompetitor.count)
+
+  // Subtopic hijack: "peeping office worker passwords" outranks "peeping office worker wiki"
+  const hijacked = auditPage(
+    homeHtml({
+      gameName: 'Peeping Office Worker',
+      wikiBrandCount: 5,
+      bodyChunks: [
+        `<p>${filler} ${'Peeping Office Worker passwords unlock doors. '.repeat(10)}</p>`,
+      ],
+    }),
+    { route: '/', locale: 'en', indexable: true, templateMode: false, gameName: 'Peeping Office Worker' },
+  )
+  assert.ok(hijacked.failures.some(m => /4-gram #1 must be "peeping office worker wiki"/.test(m)))
+
+  // Single-word game name (N=1 -> N+1=2) handles stopword-free 2-grams cleanly
+  const oneWordPass = auditPage(
+    homeHtml({
+      gameName: 'Giftsplosion',
+      wikiBrandCount: 10,
+      bodyChunks: [`<p>${filler} Giftsplosion 2026 event details and Roblox portal overview.</p>`],
+    }),
+    { route: '/', locale: 'en', indexable: true, templateMode: false, gameName: 'Giftsplosion' },
+  )
+  assert.deepEqual(oneWordPass.failures, [])
+
+  const oneWordFail = auditPage(
+    homeHtml({
+      gameName: 'Giftsplosion',
+      wikiBrandCount: 6,
+      bodyChunks: [`<p>${filler} ${'Giftsplosion 2026 event guide. '.repeat(14)}</p>`],
+    }),
+    { route: '/', locale: 'en', indexable: true, templateMode: false, gameName: 'Giftsplosion' },
+  )
+  assert.ok(oneWordFail.failures.some(m => /2-gram #1 must be "giftsplosion wiki"/.test(m)))
+
+  // Missing "<gameName> wiki" in title/hero fails One-Page SEO homepage check
+  const badTitle = auditPage(
+    homeHtml({
+      gameName: 'Anime Chess',
+      title: 'Anime Chess Guides & Tier List',
+      wikiBrandCount: 10,
+      bodyChunks: [`<p>${filler}</p>`],
+    }),
+    { route: '/', locale: 'en', indexable: true, templateMode: false, gameName: 'Anime Chess' },
+  )
+  assert.ok(badTitle.failures.some(m => /homepage <title>.*must include "anime chess wiki"/.test(m)))
+
+  // Over-stuffing "<gameName> wiki" triggers anti-stuffing failure
+  const stuffed = auditPage(
+    homeHtml({
+      gameName: 'Anime Chess',
+      wikiBrandCount: 40,
+      bodyChunks: [`<p>${filler}</p>`],
+    }),
+    { route: '/', locale: 'en', indexable: true, templateMode: false, gameName: 'Anime Chess' },
+  )
+  assert.ok(stuffed.failures.some(m => /over-repeats "anime chess wiki"/.test(m)))
+})

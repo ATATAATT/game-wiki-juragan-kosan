@@ -5,6 +5,11 @@ import path from 'node:path'
 export const MIN_GUIDE_WORDS = 800
 export const MIN_QUICK_GUIDE_WORDS = 350
 export const MIN_DEEP_GUIDE_TABLES = 2
+export const MIN_HOME_WIKI_MENTIONS = 8
+export const MAX_HOME_WIKI_WARN_COUNT = 22
+export const MAX_HOME_WIKI_FAIL_COUNT = 32
+export const MAX_HOME_WIKI_WARN_PCT = 5.0
+export const MAX_HOME_WIKI_FAIL_PCT = 7.5
 export const MAX_SIBLING_OVERLAP_WARN_PCT = 15
 export const MAX_SIBLING_OVERLAP_FAIL_PCT = 25
 const LOCALE_WORD_MINIMUMS = {
@@ -34,6 +39,182 @@ function decode(text) {
 }
 const attribute = (tag, name) => decode(tag.match(new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')', 'i'))?.slice(1).find((value) => value !== undefined) ?? '')
 const visibleText = (html) => decode(withoutScripts(html).replace(/<(pre|code|h[1-6])\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
+const extractFullVisibleText = (html) =>
+  decode(
+    withoutScripts(html)
+      .replace(/<(noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, ' '),
+  )
+    .replace(/\s+/g, ' ')
+    .trim()
+
+const HOME_STOPWORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'for', 'of', 'to', 'in', 'on', 'at', 'by', 'with', 'from',
+  'is', 'are', 'was', 'were', 'be', 'been', 'being', 'this', 'that', 'these', 'those', 'it', 'its',
+  'as', 'all', 'how', 'what', 'when', 'where', 'why', 'which', 'who', 'your', 'you', 'we', 'our',
+  'they', 'their', 'can', 'will', 'do', 'does', 'did', 'has', 'have', 'had', 'not', 'no', 'but',
+  'if', 'so', 'into', 'out', 'up', 'down', 'more', 'most', 'every', 'each', 'about', 'after',
+  'before', 'than', 'then', 'also', 'just', 'only', 'very', 'here', 'there', 'any', 'some',
+])
+
+function buildNgramCounts(tokens, size) {
+  const counts = new Map()
+  if (size <= 0 || tokens.length < size) return counts
+  for (let i = 0; i <= tokens.length - size; i++) {
+    const gram = tokens.slice(i, i + size).join(' ')
+    counts.set(gram, (counts.get(gram) || 0) + 1)
+  }
+  return counts
+}
+
+function containsExactPhrase(text, phrase) {
+  const hay = normalize(text)
+  const needle = normalize(phrase)
+  if (!hay || !needle) return false
+  return (' ' + hay + ' ').includes(' ' + needle + ' ')
+}
+
+function auditHomepageNgrams(safeHtml, { route, gameName, primaryKeyword }) {
+  const failures = []
+  const warnings = []
+  const resolvedGame = String(gameName || '').trim() || String(primaryKeyword || '').replace(/\s+wiki$/i, '').trim()
+  const gameTokens = normalize(resolvedGame).split(' ').filter(Boolean)
+  if (!gameTokens.length) return { failures, warnings, summary: null }
+
+  const gamePhrase = gameTokens.join(' ')
+  const wikiTokens = gameTokens.at(-1) === 'wiki' ? gameTokens : [...gameTokens, 'wiki']
+  const wikiPhrase = wikiTokens.join(' ')
+  const nGame = gameTokens.length
+  const nWiki = wikiTokens.length
+
+  const bodyOnlyHtml = safeHtml.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] || safeHtml
+  const fullVisible = extractFullVisibleText(bodyOnlyHtml)
+  const tokens = normalize(fullVisible).split(' ').filter(Boolean)
+  const totalWords = tokens.length
+
+  const titleText = decode(safeHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '').trim()
+  const descText = decode(safeHtml.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)?.[1] || '').trim()
+  const h1Text = decode((safeHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
+  const heroDescMatch = safeHtml.match(/<p\b[^>]*class="[^"]*v3-hero-desc[^"]*"[^>]*>([\s\S]*?)<\/p>/i)?.[1]
+  const mainHtml = safeHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || bodyOnlyHtml
+  const mainWithoutH1 = mainHtml.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/i, ' ')
+  const openingMainText = heroDescMatch
+    ? extractFullVisibleText(heroDescMatch)
+    : extractFullVisibleText(mainWithoutH1).split(/\s+/).slice(0, 120).join(' ')
+
+  if (titleText && !containsExactPhrase(titleText, wikiPhrase)) {
+    failures.push(`${route} homepage <title> "${titleText}" must include "${wikiPhrase}"`)
+  }
+  if (h1Text && !containsExactPhrase(h1Text, wikiPhrase)) {
+    failures.push(`${route} homepage <h1> "${h1Text}" must include "${wikiPhrase}"`)
+  }
+  if (descText && !containsExactPhrase(descText, wikiPhrase)) {
+    failures.push(`${route} homepage meta description must include "${wikiPhrase}"`)
+  }
+  if (openingMainText && !containsExactPhrase(openingMainText, wikiPhrase)) {
+    failures.push(`${route} homepage hero/opening copy must include "${wikiPhrase}"`)
+  }
+
+  const isPureNumberGram = (gram) => gram.split(' ').every((part) => /^\d+$/.test(part))
+  const isStopwordBounded = (gram) => {
+    const parts = gram.split(' ')
+    return HOME_STOPWORDS.has(parts[0]) || HOME_STOPWORDS.has(parts[parts.length - 1])
+  }
+  const isGameSubphrase = (gram) => (' ' + gamePhrase + ' ').includes(' ' + gram + ' ')
+  const isGameExtendedGram = (gram) =>
+    gram !== wikiPhrase && (gram.startsWith(gamePhrase + ' ') || gram.endsWith(' ' + gamePhrase))
+
+  // 1) Check sub-phrases 1..(N-1) so game-name components lead lower n-gram tiers
+  for (let k = 1; k < nGame; k++) {
+    const kMap = buildNgramCounts(tokens, k)
+    let bestGameSub = { gram: '', count: 0 }
+    let bestNonGame = { gram: '', count: 0 }
+    for (const [gram, count] of kMap.entries()) {
+      if (isPureNumberGram(gram)) continue
+      if (isGameSubphrase(gram)) {
+        if (count > bestGameSub.count) bestGameSub = { gram, count }
+      } else if (!isStopwordBounded(gram)) {
+        if (count > bestNonGame.count) bestNonGame = { gram, count }
+      }
+    }
+    if (bestNonGame.count > bestGameSub.count) {
+      failures.push(
+        `${route} homepage ${k}-gram #1 is "${bestNonGame.gram}" (${bestNonGame.count}x), outranking game-name sub-phrase "${bestGameSub.gram || gamePhrase}" (${bestGameSub.count}x); trim repeated non-game boilerplate on the homepage`,
+      )
+    }
+  }
+
+  // 2) Exact N-gram: gameName MUST be #1
+  const nGameMap = buildNgramCounts(tokens, nGame)
+  const gameCount = nGameMap.get(gamePhrase) || 0
+  let topGameCompetitor = { gram: '', count: 0 }
+  for (const [gram, count] of nGameMap.entries()) {
+    if (gram === gamePhrase || isPureNumberGram(gram) || isStopwordBounded(gram)) continue
+    if (count > topGameCompetitor.count) topGameCompetitor = { gram, count }
+  }
+  if (gameCount === 0 || gameCount <= topGameCompetitor.count) {
+    failures.push(
+      `${route} homepage ${nGame}-gram #1 must be "${gamePhrase}" (${gameCount}x), but "${topGameCompetitor.gram}" has ${topGameCompetitor.count}x`,
+    )
+  }
+
+  // 3) Exact (N+1)-gram: "<gameName> wiki" MUST be strict #1
+  let wikiCount = 0
+  let wikiOccupancyPct = 0
+  let topWikiCompetitor = { gram: '', count: 0 }
+  if (nWiki > nGame) {
+    const nWikiMap = buildNgramCounts(tokens, nWiki)
+    wikiCount = nWikiMap.get(wikiPhrase) || 0
+    wikiOccupancyPct = totalWords ? Number(((wikiCount * nWiki / totalWords) * 100).toFixed(2)) : 0
+    for (const [gram, count] of nWikiMap.entries()) {
+      if (gram === wikiPhrase || isPureNumberGram(gram)) continue
+      if (!isStopwordBounded(gram) || isGameExtendedGram(gram)) {
+        if (count > topWikiCompetitor.count) topWikiCompetitor = { gram, count }
+      }
+    }
+    if (wikiCount < MIN_HOME_WIKI_MENTIONS) {
+      failures.push(
+        `${route} homepage mentions "${wikiPhrase}" only ${wikiCount}x (minimum is ${MIN_HOME_WIKI_MENTIONS}x so "${wikiPhrase}" cleanly leads ${nWiki}-gram density)`,
+      )
+    }
+    if (topWikiCompetitor.count > 0 && wikiCount <= topWikiCompetitor.count) {
+      failures.push(
+        `${route} homepage ${nWiki}-gram #1 must be "${wikiPhrase}" (${wikiCount}x), but "${topWikiCompetitor.gram}" has ${topWikiCompetitor.count}x; reduce competing subtopic repetition and strengthen natural "${wikiPhrase}" mentions`,
+      )
+    } else if (topWikiCompetitor.count > 0 && wikiCount - topWikiCompetitor.count < 2) {
+      warnings.push(
+        `${route} homepage "${wikiPhrase}" (${wikiCount}x) leads runner-up "${topWikiCompetitor.gram}" (${topWikiCompetitor.count}x) by only ${wikiCount - topWikiCompetitor.count}; aim for at least +2 margin`,
+      )
+    }
+    if (wikiCount > MAX_HOME_WIKI_FAIL_COUNT || wikiOccupancyPct > MAX_HOME_WIKI_FAIL_PCT) {
+      failures.push(
+        `${route} homepage over-repeats "${wikiPhrase}" (${wikiCount}x / ${wikiOccupancyPct}%); keep <= ${MAX_HOME_WIKI_FAIL_COUNT}x and <= ${MAX_HOME_WIKI_FAIL_PCT}% to avoid keyword stuffing`,
+      )
+    } else if (wikiCount > MAX_HOME_WIKI_WARN_COUNT || wikiOccupancyPct > MAX_HOME_WIKI_WARN_PCT) {
+      warnings.push(
+        `${route} homepage has high "${wikiPhrase}" density (${wikiCount}x / ${wikiOccupancyPct}%); review naturalness`,
+      )
+    }
+  }
+
+  return {
+    failures,
+    warnings,
+    summary: {
+      totalWords,
+      nGame,
+      gamePhrase,
+      gameCount,
+      topGameCompetitor,
+      nWiki,
+      wikiPhrase,
+      wikiCount,
+      wikiOccupancyPct,
+      topWikiCompetitor,
+    },
+  }
+}
 
 export function extractEditorialCopy(article) {
   const parts = []
@@ -147,7 +328,7 @@ function phraseObservation(text, keyword, locale) {
   }
 }
 
-export function auditPage(html, { route, locale = 'en', templateMode = false, indexable = true }) {
+export function auditPage(html, { route, locale = 'en', templateMode = false, indexable = true, gameName = '' }) {
   const failures = [], warnings = [], safeHtml = withoutScripts(html)
   const rootTag = safeHtml.match(/<[^>]+\bdata-seo-root="(?:home|hub|article)"[^>]*>/i)?.[0] || ''
   const rootType = attribute(rootTag, 'data-seo-root')
@@ -192,6 +373,13 @@ export function auditPage(html, { route, locale = 'en', templateMode = false, in
     }
   }
   const observation = phraseObservation(body, primaryKeyword, locale)
+  let homeNgrams = null
+  if (!templateMode && indexable && rootType === 'home' && baseLanguage(locale) === 'en' && (String(gameName || '').trim() || /\bwiki$/i.test(primaryKeyword.trim()))) {
+    const homeAudit = auditHomepageNgrams(safeHtml, { route, gameName, primaryKeyword })
+    failures.push(...homeAudit.failures)
+    warnings.push(...homeAudit.warnings)
+    homeNgrams = homeAudit.summary
+  }
   if ((isDeepGuide || isQuickGuide) && primaryKeyword.trim()) {
     const kwTokens = extractKeywordTokens(primaryKeyword, locale)
     if (kwTokens.length) {
@@ -265,6 +453,7 @@ export function auditPage(html, { route, locale = 'en', templateMode = false, in
     tableCount,
     countingMethod: nativeSegmentation.has(baseLanguage(locale)) ? 'Intl.Segmenter native lexical words' : 'space-delimited lexical words',
     minimumGuideWords,
+    homeNgrams,
     ...observation,
     failures,
     warnings,
@@ -314,7 +503,13 @@ export async function auditContentOutput(root = process.cwd()) {
       const file = path.join(root, 'out', ...parts, 'index.html')
       let html
       try { html = await readFile(file, 'utf8') } catch { failures.push(route + ' has no exported HTML'); continue }
-      const report = auditPage(html, { route, locale, templateMode: config.templateMode, indexable: routes.indexable.includes(baseRoute) })
+      const report = auditPage(html, {
+        route,
+        locale,
+        templateMode: config.templateMode,
+        indexable: routes.indexable.includes(baseRoute),
+        gameName: config.gameName || '',
+      })
       reports.push(report)
       failures.push(...report.failures)
       warnings.push(...report.warnings)

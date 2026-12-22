@@ -71,6 +71,7 @@ export function WikiShell({
     OFFICIAL_SITE_URL && !/example\.invalid/i.test(OFFICIAL_SITE_URL) && OFFICIAL_SITE_URL !== STORE_URL,
   )
   const brandMonogram = monogramFor(GAME_NAME)
+  const wikiBrand = /\bwiki$/i.test(GAME_NAME.trim()) ? GAME_NAME.trim() : `${GAME_NAME} Wiki`
 
   return (
     <div className="wiki v3-shell" data-wiki-shell>
@@ -94,7 +95,7 @@ export function WikiShell({
                 <span className="brand-monogram" aria-hidden="true">{brandMonogram}</span>
               )}
             </span>
-            <b>{GAME_NAME}</b>
+            <b>{wikiBrand}</b>
           </Link>
 
           <nav className="site-nav" data-site-navigation aria-label="Primary navigation">
@@ -195,7 +196,7 @@ export function WikiShell({
         <div className="page-frame">
           <div className="v3-footer-promo">
             <div>
-              <p className="v3-footer-promo-title">{GAME_NAME}</p>
+              <p className="v3-footer-promo-title">{wikiBrand}</p>
               <p className="v3-footer-promo-copy">{FOOTER_INTRO || t.footerIntro}</p>
             </div>
             {hasStoreLink || TEMPLATE_MODE ? (
@@ -226,7 +227,7 @@ export function WikiShell({
                     <span className="brand-monogram" aria-hidden="true">{brandMonogram}</span>
                   )}
                 </span>
-                <p className="footer-brand-title">{GAME_NAME} Wiki</p>
+                <p className="footer-brand-title">{wikiBrand}</p>
               </div>
               <p className="v3-footer-bio-text">{FOOTER_INTRO || t.footerIntro}</p>
               {TEMPLATE_MODE ? <span className="footer-stamp">NOINDEX STARTER</span> : null}
@@ -312,7 +313,7 @@ export function WikiShell({
             <span>
               {TEMPLATE_MODE
                 ? `${t.lastCheck}: protected.`
-                : `${GAME_NAME}${GAME_VERSION ? ` · ${GAME_VERSION}` : ''}`}
+                : `${wikiBrand}${GAME_VERSION ? ` · ${GAME_VERSION}` : ''}`}
             </span>
           </div>
         </div>

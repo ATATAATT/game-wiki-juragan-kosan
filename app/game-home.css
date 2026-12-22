@@ -620,9 +620,11 @@ a { color: inherit; }
   gap: 16px;
   width: max-content;
   padding-bottom: 6px;
+}
+.v3-marquee-track[data-marquee-ready="true"] {
   animation: v3-marquee 44s linear infinite;
 }
-.v3-marquee-track:hover { animation-play-state: paused; }
+.v3-marquee-track[data-marquee-ready="true"]:hover { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .v3-marquee-track { animation: none; flex-wrap: wrap; width: auto; }
   .v3-marquee-card[aria-hidden="true"] { display: none; }
@@ -1646,6 +1648,8 @@ a:hover .card-thumb img { transform: scale(1.03); }
 }
 
 @media (max-width: 767px) {
+  .brand { min-width: 0; max-width: calc(100% - 132px); }
+  .brand b { overflow: hidden; text-overflow: ellipsis; }
   .page-frame { width: min(var(--max), calc(100% - 28px)); }
   .v3-home-shell { padding-block: 24px 16px; }
   .v3-home-main { gap: 40px; }

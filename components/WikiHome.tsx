@@ -55,6 +55,18 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
   const t = ui[locale]
   const href = (route: string) => localizedRoute(locale, route)
   const { categories, pages } = contentForLocale(locale)
+  const isEnHome = locale === 'en'
+  const wikiBrand = /\bwiki$/i.test(GAME_NAME.trim()) ? GAME_NAME.trim() : `${GAME_NAME} Wiki`
+  const shortCardTitle = (page: ContentPage) => {
+    const nav = (page.navLabel || '').trim()
+    if (nav) return nav
+    const raw = (page.title || '').trim()
+    const stripped = raw
+      .replace(new RegExp('^' + GAME_NAME.replace(/[.*+?^${}()|[\]\\]/g, '\\  const homeAdEligible = isHomeAdEligible()') + '\\s*[:\\-–—]?\\s*', 'i'), '')
+      .split(/\s*[:|–—]\s*/)[0]
+      .trim()
+    return stripped.length >= 4 ? stripped : raw
+  }
   const homeAdEligible = isHomeAdEligible()
 
   const tasks: HomeTask[] = primaryNavigationForLocale(locale).flatMap((entry): HomeTask[] => {
@@ -250,7 +262,7 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
       style: mod.style || (idx % 2 === 0 ? 'steps' : 'cards'),
       items: mod.items.slice(0, 6),
       sublinks: [],
-      ctaLabel: mod.ctaLabel || 'Read Full Guide',
+      ctaLabel: mod.ctaLabel || 'Open Guide',
     }))
 
   const synthesizedModules: RenderedExploreModule[] = (() => {
@@ -271,7 +283,7 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
         style: modules.length % 2 === 0 ? 'steps' : 'cards',
         items: derivedItems,
         sublinks: task.isCategory ? task.pages.slice(0, 4) : [],
-        ctaLabel: task.isCategory ? `Browse All ${task.name}` : 'Read Full Guide',
+        ctaLabel: task.isCategory ? `Browse All ${task.name}` : 'Open Guide',
       })
     }
     const extraPages = allNavigablePages.filter((page) => !usedRoutes.has(page.route))
@@ -288,7 +300,7 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
         style: modules.length % 2 === 0 ? 'steps' : 'cards',
         items: highlights,
         sublinks: [],
-        ctaLabel: 'Read Full Guide',
+        ctaLabel: 'Open Guide',
       })
     }
     return modules
@@ -320,7 +332,7 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
             {/* 1. HERO SPOTLIGHT — Zero display ads above the fold */}
             <section className="v3-hero" data-hero-region>
               <div className="v3-hero-head">
-                <h1>{GAME_NAME} Wiki</h1>
+                <h1>{wikiBrand}</h1>
                 <span className="v3-hero-badge">{homeContent.badgeText}</span>
               </div>
 
@@ -383,7 +395,7 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
             {/* 2. LATEST UPDATES (Left scrollable card) + START HERE JOURNEY (Right 2x2 numbered cards) */}
             <section className="v3-portal-split">
               <div className="v3-updates-card">
-                <h2>Latest Updates</h2>
+                <h2>{isEnHome ? `${wikiBrand} Updates` : `${wikiBrand} Updates`}</h2>
                 <div className="v3-updates-scroll">
                   {recentPages.map((page) => {
                     const catName = categories.find((c) => c.id === page.categoryId)?.navLabel || page.label
@@ -394,13 +406,13 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
                           <span className="v3-cat-pill">{catName}</span>
                           <time dateTime={page.modifiedIso}>{dateStr}</time>
                         </div>
-                        <p>{page.title}</p>
+                        <p>{shortCardTitle(page)}</p>
                       </Link>
                     )
                   })}
                 </div>
                 <Link className="v3-btn-outline v3-btn-full" href={href(primaryGuideRoute)}>
-                  Browse All Guides
+                  {isEnHome ? `Browse ${wikiBrand}` : `Browse ${wikiBrand}`}
                 </Link>
               </div>
 
@@ -442,37 +454,18 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
                 <div className="v3-marquee-viewport">
                   <div className="v3-marquee-fade v3-marquee-fade--left" aria-hidden="true" />
                   <div className="v3-marquee-fade v3-marquee-fade--right" aria-hidden="true" />
-                  <div className="v3-marquee-track">
-                    {/* Primary indexable track */}
+                  <div className="v3-marquee-track" data-marquee-track={marqueePages.length >= 3 ? '' : undefined}>
+                    {/* Single indexable track in static HTML; client runtime clones seamlessly for infinite motion */}
                     {marqueePages.map((page, index) => (
                       <Link className="v3-marquee-card" href={href(page.route)} key={page.route}>
                         <div className="v3-marquee-card-top">
                           <span className="v3-icon-box" aria-hidden="true">{cardIcons[index % cardIcons.length]}</span>
                           <span className="v3-card-label">{page.label}</span>
                         </div>
-                        <strong className="v3-marquee-title">{page.title}</strong>
+                        <strong className="v3-marquee-title">{shortCardTitle(page)}</strong>
                         <p>{page.description}</p>
                       </Link>
                     ))}
-                    {/* Duplicate track for seamless infinite CSS loop — hidden from screen readers & no duplicate headings */}
-                    {marqueePages.length >= 3
-                      ? marqueePages.map((page, index) => (
-                          <Link
-                            className="v3-marquee-card"
-                            href={href(page.route)}
-                            key={'dup-' + page.route}
-                            aria-hidden="true"
-                            tabIndex={-1}
-                          >
-                            <div className="v3-marquee-card-top">
-                              <span className="v3-icon-box" aria-hidden="true">{cardIcons[index % cardIcons.length]}</span>
-                              <span className="v3-card-label">{page.label}</span>
-                            </div>
-                            <span className="v3-marquee-title">{page.title}</span>
-                            <p>{page.description}</p>
-                          </Link>
-                        ))
-                      : null}
                   </div>
                 </div>
               </section>
@@ -495,7 +488,7 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
                   <p key={paragraph}>{paragraph}</p>
                 ))}
                 <Link className="v3-btn-primary" href={href(primaryGuideRoute)}>
-                  Explore All Guides
+                  {isEnHome ? `Explore ${wikiBrand}` : `Explore ${wikiBrand}`}
                 </Link>
               </div>
               <dl className="v3-about-stats">
@@ -513,7 +506,7 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
 
             {/* 5. EXPLORE TOPIC MATRIX (Quick-jump pills matching primary nav + Expanded Module Cards) */}
             <section className="v3-explore-section">
-              <h2>{homeContent.atlasHeading || `Explore ${GAME_NAME}`}</h2>
+              <h2>{homeContent.atlasHeading || `Explore ${wikiBrand}`}</h2>
               <p className="v3-section-sub">{homeContent.atlasSummary}</p>
 
               {/* Quick-jump pill strip — carries data-primary-task-link in exact primary nav order */}
@@ -623,7 +616,7 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
             {/* 6. FREQUENTLY ASKED QUESTIONS ACCORDION */}
             {homeFaqs.length ? (
               <section id="faq" className="v3-faq-section">
-                <h2>{homeContent.faqHeading || 'Frequently Asked Questions'}</h2>
+                <h2>{homeContent.faqHeading || `${wikiBrand} FAQ`}</h2>
                 <p className="v3-section-sub">{homeContent.faqSummary}</p>
                 <div className="v3-faq-card">
                   {homeFaqs.map(([q, a]) => (
@@ -674,7 +667,7 @@ export function WikiHome({ locale = 'en' }: { locale?: Locale }) {
           {/* ==================== RIGHT STICKY WIKI SIDEBAR (300px) ==================== */}
           <aside className="v3-home-sidebar" aria-label="Wiki navigation sidebar">
             <section className="v3-sidebar-card">
-              <p className="v3-sidebar-heading">WIKI NAVIGATION</p>
+              <p className="v3-sidebar-heading">{isEnHome ? `${wikiBrand} Navigation` : `${wikiBrand} Navigation`}</p>
               <div className="v3-sidebar-tree">
                 {categories.length ? (
                   categories.map((category, idx) => {

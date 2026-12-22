@@ -108,6 +108,27 @@
     })
   })
 
+  // Seamless infinite marquee loop cloned client-side so static HTML stays deduplicated for SEO
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('[data-marquee-track]').forEach((track) => {
+      if (track.getAttribute('data-marquee-ready') === 'true') return
+      const items = [...track.children]
+      if (items.length < 3) return
+      const frag = document.createDocumentFragment()
+      items.forEach((item) => {
+        const clone = item.cloneNode(true)
+        if (clone instanceof HTMLElement) {
+          clone.setAttribute('aria-hidden', 'true')
+          clone.setAttribute('tabindex', '-1')
+        }
+        frag.appendChild(clone)
+      })
+      track.appendChild(frag)
+      track.setAttribute('data-marquee-ready', 'true')
+    })
+  }
+
   // Click-to-load deferred YouTube embeds
   document.querySelectorAll('[data-youtube-embed]').forEach((stage) => {
     const trigger = stage.querySelector('[data-youtube-trigger]')

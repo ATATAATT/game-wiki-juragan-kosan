@@ -183,21 +183,21 @@ export type ContentCategory = {
 
 export const homeMeta: HomeMetadata = {
   title: 'Juragan Kosan Wiki: Roblox Guides, Facilities & Passes',
-  description: 'Complete English wiki for Juragan Kosan on Roblox by Nacong Studios: Room 101 beginner guide, rent scaling, tenants, facilities, codes, and all 10 Game Passes.',
+  description: 'Complete English wiki for Juragan Kosan Wiki on Roblox by Nacong Studios: Room 101 beginner guide, rent scaling, tenants, facilities, codes, and all 10 Game.',
   ogDescription: 'Independent English wiki for Juragan Kosan on Roblox: beginner walkthrough, rent tips, tenants, Laundry/Gym/Rooftop facilities, and all 10 Game Passes.',
 }
 
 export const homeContent: HomeContent = {
   badgeTag: 'ROBLOX WIKI',
   badgeText: 'Juragan Kosan (Nacong Studios) · Dec 2026',
-  heroLede: 'Turn a rundown Indonesian house into a thriving two-story boarding house. Browse practical Juragan Kosan Roblox guides for Room 101 setup, rent scaling, tenant drama, all four shared facilities, live codes status, and exact Robux Game Pass math.',
+  heroLede: 'Turn a rundown Indonesian house into a thriving two-story boarding house. Browse practical Juragan Kosan Wiki Roblox guides for Room 101 setup, rent scaling, tenant drama, all four shared facilities, live codes status, and exact Robux Game Pass math.',
   secondaryCtaHref: '/guides/juragan-kosan-beginner-guide/',
   secondaryCtaLabel: 'Start Beginner Guide',
   heroImageAlt: 'Juragan Kosan landlord offering keys outside a two-story teal-railing boarding house at dusk to two tenants',
   heroSealLabel: 'JURAGAN KOSAN',
   atlasKicker: 'EXPLORE JURAGAN KOSAN',
   atlasHeading: 'Juragan Kosan Wiki Topics & Strategy Hubs',
-  atlasSummary: 'Jump straight into the landlord task you need—whether renovating Room 101, balancing rent and maintenance, or comparing all 10 Roblox Game Passes.',
+  atlasSummary: 'Jump straight into the landlord task you need—whether renovating Room 101, balancing rent and maintenance, or comparing all 10 Roblox Game Passes on this Juragan Kosan Wiki.',
   exploreModules: [
     {
       title: 'Beginner & Room 101 Walkthrough',
@@ -273,7 +273,7 @@ export const homeContent: HomeContent = {
     },
   ],
   featuredKicker: 'ESSENTIAL GUIDES',
-  featuredHeading: 'Popular Juragan Kosan Guides',
+  featuredHeading: 'Trending on Juragan Kosan Wiki',
   featuredSummary: 'Start with the highest-impact walkthroughs for new landlords, shared facilities, live codes status, and Game Pass value.',
   galleryKicker: 'OFFICIAL GAMEPLAY GALLERY',
   galleryHeading: 'Inside Juragan Kosan on Roblox',
@@ -340,12 +340,12 @@ export const homeContent: HomeContent = {
   codesCardTitle: 'Juragan Kosan Codes Status',
   activeCodesNote: 'No official Roblox codes released yet as of Dec 18, 2026 — beware fake mobile APK code lists.',
   faqKicker: 'COMMON QUESTIONS',
-  faqHeading: 'Juragan Kosan FAQ',
-  faqSummary: 'Direct answers to the most searched questions about Juragan Kosan on Roblox.',
+  faqHeading: 'Juragan Kosan Wiki FAQ',
+  faqSummary: 'Direct answers to the most searched questions about Juragan Kosan Wiki on Roblox.',
   finalCtaTag: 'START BUILDING',
   finalCtaHeading: 'Ready to Renovate Room 101 in Juragan Kosan?',
-  finalCtaSummary: 'Open our step-by-step beginner guide or compare all 10 Roblox Game Passes before expanding your kosan.',
-  updatedNote: 'Independent English strategy wiki for Juragan Kosan on Roblox by Nacong Studios. Updated December 18, 2026.',
+  finalCtaSummary: 'Bookmark this Juragan Kosan Wiki — open our step-by-step beginner guide or compare all 10 Roblox Game Passes before expanding your kosan.',
+  updatedNote: "Independent Juragan Kosan Wiki — fan-maintained guides and verified references.",
 }
 
 export const contentCategories: ContentCategory[] = [

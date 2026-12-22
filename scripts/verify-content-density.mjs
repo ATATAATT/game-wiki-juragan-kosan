@@ -11,6 +11,13 @@ console.log(
   `${report.templateMode ? 'Protected' : 'Production'} content quality verified for ${report.reports.length} routes; ` +
   `${deepGuides.length} deep guides (min ${MIN_GUIDE_WORDS} EN / locale-adjusted CJK) and ${quickGuides.length} quick guides (min ${MIN_QUICK_GUIDE_WORDS} EN / locale-adjusted CJK).`,
 )
+for (const row of report.reports.filter((item) => item.indexable && item.role === 'home' && item.homeNgrams)) {
+  const h = row.homeNgrams
+  console.log(
+    `${row.route} [home]: ${h.totalWords} visible words; ${h.nGame}-gram "${h.gamePhrase}"=${h.gameCount}x (vs "${h.topGameCompetitor.gram}"=${h.topGameCompetitor.count}x); ` +
+    `${h.nWiki}-gram "${h.wikiPhrase}"=${h.wikiCount}x (${h.wikiOccupancyPct}%, vs "${h.topWikiCompetitor.gram}"=${h.topWikiCompetitor.count}x)`,
+  )
+}
 for (const row of [...deepGuides, ...quickGuides]) {
   console.log(
     `${row.route} [${row.role}]: ${row.bodyWords} substantive words, ${row.tableCount} table(s); ` +
