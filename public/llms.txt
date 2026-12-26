@@ -5,7 +5,7 @@
 ## Indexable routes
 
 ### en
-- [Juragan Kosan Wiki: Roblox Guides, Facilities & Passes](https://juragan-kosan.wiki/): Complete English wiki for Juragan Kosan on Roblox by Nacong Studios: Room 101 beginner guide, rent scaling, tenants, facilities, codes, and all 10 Game Passes.
+- [Juragan Kosan Wiki: Roblox Guides, Facilities & Passes](https://juragan-kosan.wiki/): Complete English wiki for Juragan Kosan Wiki on Roblox by Nacong Studios: Room 101 beginner guide, rent scaling, tenants, facilities, codes, and all 10 Game.
 - [Juragan Kosan Guides: Walkthroughs & Strategy](https://juragan-kosan.wiki/guides/): Step-by-step Juragan Kosan Roblox guides covering Room 101 setup, rent scaling, tenant drama, staff hiring, and two-story expansion.
 - [Juragan Kosan Gameplay: Facilities & Passes](https://juragan-kosan.wiki/gameplay/): In-depth Juragan Kosan systems covering room furniture, Laundry, Gym, Lobby, Rooftop Lounge, all 10 Roblox Game Passes, and live codes status.
 - [Juragan Kosan Platforms, Servers & Controls](https://juragan-kosan.wiki/platforms/): Official Roblox access, 6-player server limits, private server status, PC/mobile controls, and how to tell Juragan Kosan apart from mobile clones.
@@ -24,4 +24,4 @@
 - [Is Juragan Kosan Worth Playing? 2026 Review](https://juragan-kosan.wiki/reviews/juragan-kosan-worth-playing/): Is Juragan Kosan worth playing on Roblox in 2026? Read our honest review covering the boarding-house loop, F2P fairness, Game Pass monetization, and pros/cons.
 - [About Juragan Kosan Wiki & Editorial Policy](https://juragan-kosan.wiki/about/): Learn about Juragan Kosan Wiki, our independent English coverage of Nacong Studios’ Roblox boarding-house tycoon, update policy, and correction standards.
 
-Last updated: December 18, 2026.
+Last updated: December 26, 2026.

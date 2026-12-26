@@ -189,7 +189,7 @@ export const homeMeta: HomeMetadata = {
 
 export const homeContent: HomeContent = {
   badgeTag: 'ROBLOX WIKI',
-  badgeText: 'Juragan Kosan (Nacong Studios) · Dec 2026',
+  badgeText: 'Juragan Kosan (Nacong Studios) · ADMIN ABUSE! Event (Dec 26, 2026)',
   heroLede: 'Turn a rundown Indonesian house into a thriving two-story boarding house. Browse practical Juragan Kosan Wiki Roblox guides for Room 101 setup, rent scaling, tenant drama, all four shared facilities, live codes status, and exact Robux Game Pass math.',
   secondaryCtaHref: '/guides/juragan-kosan-beginner-guide/',
   secondaryCtaLabel: 'Start Beginner Guide',
@@ -271,6 +271,18 @@ export const homeContent: HomeContent = {
       ],
       ctaLabel: 'Read Expansion Guide',
     },
+    {
+      title: 'Latest Updates & ADMIN ABUSE! Live Event',
+      summary: 'Track Nacong Studios’ December 25 build update (3.12M+ visits) and the December 26 ADMIN ABUSE! live community event.',
+      route: '/updates/juragan-kosan-updates-and-changelog/',
+      style: 'cards',
+      items: [
+        { title: 'ADMIN ABUSE! (Dec 26)', body: 'Admins drop directly into Juragan Kosan on Saturday, Dec 26, 2026 starting at 20:00 WIB (13:00 UTC) for community surprises.' },
+        { title: 'Dec 25 Live Build & 3.12M+ Visits', body: 'Official Roblox build updated Dec 25, 2026 as visits surpassed 3.12M and Nacong Studios topped 360K members.' },
+        { title: 'Live Codes Check (Dec 26)', body: 'Confirmed zero official Roblox redeem codes so far—watch the changelog and codes tracker for milestone drops.' },
+      ],
+      ctaLabel: 'Read Updates & Changelog',
+    },
   ],
   featuredKicker: 'ESSENTIAL GUIDES',
   featuredHeading: 'Trending on Juragan Kosan Wiki',
@@ -333,12 +345,12 @@ export const homeContent: HomeContent = {
     { label: 'Developer', value: 'Nacong Studios' },
     { label: 'Platform', value: 'Roblox (PC / Mobile / Tablet)' },
     { label: 'Place ID', value: '100047252348429' },
-    { label: 'Server Cap', value: '6 Players (R15)' },
-    { label: 'Visits (Dec 2026)', value: '872,000+' },
+    { label: 'Latest Event', value: 'ADMIN ABUSE! (Dec 26)' },
+    { label: 'Visits (Dec 2026)', value: '3,120,000+' },
     { label: 'Game Passes', value: '10 Optional Passes' },
   ],
   codesCardTitle: 'Juragan Kosan Codes Status',
-  activeCodesNote: 'No official Roblox codes released yet as of Dec 18, 2026 — beware fake mobile APK code lists.',
+  activeCodesNote: 'No official Roblox codes released yet as of Dec 26, 2026 — beware fake mobile APK code lists.',
   faqKicker: 'COMMON QUESTIONS',
   faqHeading: 'Juragan Kosan Wiki FAQ',
   faqSummary: 'Direct answers to the most searched questions about Juragan Kosan Wiki on Roblox.',
@@ -1305,16 +1317,16 @@ const gameplayPages: ContentPage[] = [
     navLabel: 'Codes',
     navPriority: 96,
     publishedIso: '2026-12-17T18:00:00Z',
-    modifiedIso: '2026-12-18T15:10:00Z',
-    updatedLabel: 'December 18, 2026',
-    gameVersion: 'Dec 2026 Build',
+    modifiedIso: '2026-12-26T02:35:00Z',
+    updatedLabel: 'December 26, 2026',
+    gameVersion: 'ADMIN ABUSE! Event (Dec 26, 2026)',
     authorName: 'Juragan Kosan Wiki Editorial',
-    lede: 'If you are hunting for working Juragan Kosan codes on Roblox to boost your starting cash, here is the direct answer: Nacong Studios has not released any active Roblox redeem codes as of December 18, 2026. Most "kode redeem Juragan Kosan" lists floating around TikTok and YouTube belong to completely different Android mobile games.',
+    lede: 'If you are hunting for working Juragan Kosan codes on Roblox to boost your starting cash, here is the direct answer: Nacong Studios has not released any active Roblox redeem codes as of December 26, 2026, including alongside the ADMIN ABUSE! community event. Most "kode redeem Juragan Kosan" lists floating around TikTok and YouTube belong to completely different Android mobile games.',
     quickAnswerHeading: 'Juragan Kosan Roblox codes summary',
     quickAnswers: [
-      'Active Roblox codes (December 18, 2026): None released yet by Nacong Studios.',
+      'Active Roblox codes (December 26, 2026): None released yet by Nacong Studios.',
       'Do not waste time typing TikTok "kode redeem Aku Si Juragan Kosan" strings—those belong to a separate Android app.',
-      'Check the official Juragan Kosan Roblox description and Nacong Studios community page first whenever a major milestone hits.',
+      'Check the official Juragan Kosan Roblox description and Nacong Studios community page first whenever a major milestone or live event hits.',
       'Earn fast early cash reliably using our Rent & Money Guide instead of waiting on promo codes.',
     ],
     sections: [
@@ -1322,13 +1334,13 @@ const gameplayPages: ContentPage[] = [
         id: 'current-codes-status',
         heading: 'Current Juragan Kosan Roblox Codes Status',
         paragraphs: [
-          'Unlike many older Roblox simulators that ship with a promo-code box on day one, Juragan Kosan launched on November 25, 2026 focused on its core renovation, furniture courier, and tenant management loop. As of December 18, 2026—with over 872,000 visits and 7,100 favorites—Nacong Studios has not published any official redeem codes on the Roblox experience page or group.',
+          'Unlike many older Roblox simulators that ship with a promo-code box on day one, Juragan Kosan launched on November 25, 2026 focused on its core renovation, furniture courier, and tenant management loop. As of December 26, 2026—with over 3.12 million visits, 15,800 favorites, and the live ADMIN ABUSE! community event—Nacong Studios has not published any official redeem codes on the Roblox experience page, event log, or group.',
         ],
         table: {
-          caption: 'Official Juragan Kosan Roblox codes tracker (checked December 18, 2026)',
+          caption: 'Official Juragan Kosan Roblox codes tracker (checked December 26, 2026)',
           columns: ['Status', 'Code', 'Reward', 'Notes'],
           rows: [
-            ['None Active', 'No official Roblox codes yet', '—', 'Checked Roblox game description & Nacong Studios group on Dec 18, 2026'],
+            ['None Active', 'No official Roblox codes yet', '—', 'Checked Roblox game description, ADMIN ABUSE! event log & Nacong Studios group on Dec 26, 2026'],
             ['Incompatible (Wrong Game)', 'Mobile "Aku Si Juragan Kosan" codes', 'Does not work on Roblox', 'Targets an unrelated Android/Google Play mobile app'],
           ],
         },
@@ -1353,7 +1365,7 @@ const gameplayPages: ContentPage[] = [
           },
           {
             title: 'Monitor the Nacong Studios Roblox community',
-            body: 'Developers regularly post milestone announcements and patch highlights on Group ID 402605831 (142,000+ members).',
+            body: 'Developers regularly post milestone announcements and patch highlights on Group ID 402605831 (360,000+ members).',
           },
           {
             title: 'Track patch history here',
@@ -1365,7 +1377,7 @@ const gameplayPages: ContentPage[] = [
     faqs: [
       [
         'Are there any working Juragan Kosan codes on Roblox right now?',
-        'No. As of December 18, 2026, Nacong Studios has not published any active redeem codes for Juragan Kosan on Roblox.',
+        'No. As of December 26, 2026, Nacong Studios has not published any active redeem codes for Juragan Kosan on Roblox.',
       ],
       [
         'Why did a Juragan Kosan redeem code I found on TikTok not work?',
@@ -1633,36 +1645,52 @@ const morePages: ContentPage[] = [
     navLabel: 'Updates',
     navPriority: 70,
     publishedIso: '2026-12-17T19:00:00Z',
-    modifiedIso: '2026-12-18T15:15:00Z',
-    updatedLabel: 'December 18, 2026',
-    gameVersion: 'Dec 2026 Build',
+    modifiedIso: '2026-12-26T02:35:00Z',
+    updatedLabel: 'December 26, 2026',
+    gameVersion: 'ADMIN ABUSE! Event (Dec 26, 2026)',
     authorName: 'Juragan Kosan Wiki Editorial',
-    lede: 'Juragan Kosan surged past 872,000 visits and nearly 10,000 concurrent players in less than a month after launch, backed by rapid mid-December patches from Nacong Studios. This Juragan Kosan updates and changelog page tracks every dated release milestone, pass addition, and recent build change.',
+    lede: 'Juragan Kosan surged past 3.12 million visits and 360,000 Nacong Studios community members by late December 2026, highlighted by the December 25 live build update and the December 26 ADMIN ABUSE! community event. This Juragan Kosan updates and changelog page tracks every dated release milestone, live event, pass addition, and recent build change.',
     quickAnswerHeading: 'Latest Juragan Kosan update highlights',
     quickAnswers: [
-      'Initial Roblox release: November 25, 2026 by Nacong Studios (Place ID 100047252348429).',
-      'Latest live build update: December 18, 2026 (active player peak above 11,800 CCU).',
+      'Latest live event: ADMIN ABUSE! scheduled for Saturday, December 26, 2026 at 20:00 WIB (13:00–14:00 UTC), with admins dropping directly into Juragan Kosan for community surprises.',
+      'Latest live build update: December 25, 2026 (21:20 UTC), with total visits passing 3.12 million and favorites exceeding 15,800.',
       'Mid-December QoL additions: Copy Room Furniture (Dec 14) and Instant Delivery (Dec 16).',
       'December 17 facility refresh: All four luxury facility packs and Paket Fasilitas Lengkap updated.',
     ],
     sections: [
       {
+        id: 'admin-abuse-dec-2026',
+        heading: 'ADMIN ABUSE! Live Event (December 26, 2026)',
+        paragraphs: [
+          'On December 26, 2026, Nacong Studios posted an official Roblox community event titled **ADMIN ABUSE!** inviting players to join Juragan Kosan for a live admin session starting at **20:00 WIB (13:00 UTC)** and running through **21:00 WIB (14:00 UTC)**. According to the official event announcement, developers are dropping directly into the game with live surprises for the community and recommend clicking Interested on the Roblox event page and joining early.',
+          'Because Juragan Kosan runs 6-player R15 public lobbies with private VIP servers disabled, joining a few minutes before 20:00 WIB helps ensure you and your friends land in the same server smoothly. No separate redeem codes were announced alongside the event—check our [Juragan Kosan codes status page](/gameplay/juragan-kosan-codes/) if Nacong Studios drops a celebration code later.',
+        ],
+        facts: [
+          ['Event Name', 'ADMIN ABUSE! (Official Roblox Festival Event)'],
+          ['Date & Time', 'Saturday, December 26, 2026 · 20:00–21:00 WIB (13:00–14:00 UTC)'],
+          ['Host', 'Nacong Studios (Group ID 402605831)'],
+          ['How to Prepare', 'Click Interested on the Roblox event page and join early with friends'],
+        ],
+      },
+      {
         id: 'release-and-patch-timeline',
         heading: 'Dated Juragan Kosan Release and Update Timeline',
         paragraphs: [
-          'Every timestamp below comes from the official Roblox experience and Game Pass metadata for Universe ID `10778968252`. We keep dated milestones separate from rumors so you can see exactly when each system landed.',
+          'Every timestamp below comes from the official Roblox experience, virtual event, and Game Pass metadata for Universe ID `10778968252`. We keep dated milestones separate from rumors so you can see exactly when each system landed.',
         ],
         table: {
           caption: 'Verified Juragan Kosan Roblox milestones (November–December 2026)',
           columns: ['Date (UTC)', 'Milestone / Update', 'What Changed'],
           rows: [
-            ['Nov 25, 2026', 'Experience Launch', 'Juragan Kosan created on Roblox by Nacong Studios (Simulation / Tycoon)'],
-            ['Nov 26, 2026', 'Core Economy & Facility Packs Added', 'VIP Juragan, Sewa x2, Tagih Otomatis, and all 4 facility packs + bundle published'],
-            ['Dec 14, 2026', 'Copy Room Furniture Added', 'Salin Furnitur Kamar (50 Robux) launched for instant multi-room layout copying'],
-            ['Dec 15, 2026', 'Economy Pass Polish', 'VIP Juragan, Sewa x2, Tagih Otomatis, and Copy Room Furniture updated'],
-            ['Dec 16, 2026', 'Instant Delivery Added', 'Instant Delivery (100 Robux) launched to bypass courier delivery timers permanently'],
-            ['Dec 17, 2026', 'Facility Packs Refresh', 'Luxury Laundry, Executive Fitness, Luxury Interior, Rooftop Luxury, and Bundle updated'],
+            ['Dec 26, 2026', 'ADMIN ABUSE! Live Event', 'Official Nacong Studios community event at 20:00 WIB (13:00–14:00 UTC) with admins joining live servers for surprises'],
+            ['Dec 25, 2026', 'Late-December Live Build Update', 'Official Roblox experience updated (21:20 UTC); visits passed 3.12M+, favorites topped 15,800+, and community reached 360K+ members'],
             ['Dec 18, 2026', 'Live Build Update & Surge', 'Game updated; visits topped 872,143+ with 9,867–11,851 concurrent players and ~90% rating'],
+            ['Dec 17, 2026', 'Facility Packs Refresh', 'Luxury Laundry, Executive Fitness, Luxury Interior, Rooftop Luxury, and Bundle updated'],
+            ['Dec 16, 2026', 'Instant Delivery Added', 'Instant Delivery (100 Robux) launched to bypass courier delivery timers permanently'],
+            ['Dec 15, 2026', 'Economy Pass Polish', 'VIP Juragan, Sewa x2, Tagih Otomatis, and Copy Room Furniture updated'],
+            ['Dec 14, 2026', 'Copy Room Furniture Added', 'Salin Furnitur Kamar (50 Robux) launched for instant multi-room layout copying'],
+            ['Nov 26, 2026', 'Core Economy & Facility Packs Added', 'VIP Juragan, Sewa x2, Tagih Otomatis, and all 4 facility packs + bundle published'],
+            ['Nov 25, 2026', 'Experience Launch', 'Juragan Kosan created on Roblox by Nacong Studios (Simulation / Tycoon)'],
           ],
         },
       },
@@ -1670,22 +1698,22 @@ const morePages: ContentPage[] = [
         id: 'what-to-watch-next',
         heading: 'How to Follow Upcoming Nacong Studios Updates',
         paragraphs: [
-          'With Nacong Studios’ Roblox community surpassing 142,000 members and Juragan Kosan climbing the Indonesian Top Trending and Up-and-Coming charts, expect ongoing room items, tenant events, and potential milestone rewards. Check our [Juragan Kosan codes status page](/gameplay/juragan-kosan-codes/) for any future redeem codes, or review our [Game Passes guide](/gameplay/juragan-kosan-game-passes/) and [facilities guide](/gameplay/juragan-kosan-facilities-guide/) whenever new packs drop.',
+          'With Nacong Studios’ Roblox community surpassing 360,000 members and Juragan Kosan crossing 3.12 million visits, expect ongoing room items, live admin sessions, tenant events, and potential milestone rewards. Check our [Juragan Kosan codes status page](/gameplay/juragan-kosan-codes/) for any future redeem codes, or review our [Game Passes guide](/gameplay/juragan-kosan-game-passes/) and [facilities guide](/gameplay/juragan-kosan-facilities-guide/) whenever new packs drop.',
         ],
       },
     ],
     faqs: [
       [
-        'When did Juragan Kosan release on Roblox?',
-        'Juragan Kosan was created on November 25, 2026 by Nacong Studios and surged rapidly in mid-December 2026.',
+        'When is the Juragan Kosan ADMIN ABUSE! event?',
+        'Nacong Studios scheduled ADMIN ABUSE! for Saturday, December 26, 2026 starting at 20:00 WIB (13:00–14:00 UTC). Players are advised to click Interested on the official Roblox page and join early.',
       ],
       [
         'When was Juragan Kosan last updated?',
-        'The official Roblox listing recorded a live build update on December 18, 2026, following facility pack updates on December 17 and Instant Delivery on December 16.',
+        'The official Roblox listing recorded a live build update on December 25, 2026 (21:20 UTC), followed by the December 26 ADMIN ABUSE! community event announcement.',
       ],
       [
-        'Did the December 2026 updates add redeem codes?',
-        'No. As of December 18, 2026, no official Roblox redeem codes have been added yet.',
+        'Did the December 2026 updates or ADMIN ABUSE! event add redeem codes?',
+        'No. As of December 26, 2026, no official Roblox redeem codes have been published yet.',
       ],
     ],
     related: [
@@ -2074,7 +2102,7 @@ export const homeFaqs: Array<[string, string]> = [
   ],
   [
     'Are there working Juragan Kosan Roblox codes right now?',
-    'No official Roblox redeem codes have been released by Nacong Studios as of December 18, 2026. Most redeem code lists online target unrelated Android apps like Aku Si Juragan Kosan.',
+    'No official Roblox redeem codes have been released by Nacong Studios as of December 26, 2026. Most redeem code lists online target unrelated Android apps like Aku Si Juragan Kosan.',
   ],
   [
     'Can I build the Laundry, Gym, and Rooftop Lounge without spending Robux?',
